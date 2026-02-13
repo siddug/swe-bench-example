@@ -17,7 +17,8 @@ class Calculator:
     
     def divide(self, a: float, b: float) -> float:
         """Divide two numbers."""
-        # BUG: This doesn't handle division by zero properly
+        if b == 0:
+            raise ValueError("Cannot divide by zero")
         return a / b
     
     def power(self, a: float, b: float) -> float:
@@ -36,8 +37,24 @@ if __name__ == "__main__":
     
     try:
         choice = input("Enter your choice (1-5): ")
-        num1 = float(input("Enter first number: "))
-        num2 = float(input("Enter second number: "))
+        
+        # Validate choice input
+        if choice not in ["1", "2", "3", "4", "5"]:
+            print("Invalid choice! Please enter a number between 1 and 5.")
+            exit(1)
+        
+        # Validate numeric input
+        try:
+            num1 = float(input("Enter first number: "))
+            num2 = float(input("Enter second number: "))
+        except ValueError:
+            print("Error: Please enter valid numbers only.")
+            exit(1)
+        
+        # Validate for division by zero
+        if choice == "4" and num2 == 0:
+            print("Error: Cannot divide by zero.")
+            exit(1)
         
         if choice == "1":
             result = calc.add(num1, num2)
@@ -54,7 +71,8 @@ if __name__ == "__main__":
         elif choice == "5":
             result = calc.power(num1, num2)
             print(f"Result: {result}")
-        else:
-            print("Invalid choice!")
+            
+    except ValueError as ve:
+        print(f"Error: {ve}")
     except Exception as e:
-        print(f"Error: {e}")
+        print(f"An unexpected error occurred: {e}")
