@@ -34,9 +34,9 @@ class TestCalculator:
         assert self.calc.divide(-4, 2) == -2
     
     def test_divide_by_zero(self):
-        """Test division by zero - THIS SHOULD FAIL with current implementation."""
-        # This test demonstrates the bug - it should handle division by zero gracefully
-        with pytest.raises(ZeroDivisionError):
+        """Test division by zero - should now handle gracefully with ValueError."""
+        # This test verifies the fix - it should raise ValueError instead of ZeroDivisionError
+        with pytest.raises(ValueError, match="Cannot divide by zero"):
             self.calc.divide(5, 0)
     
     def test_power(self):
